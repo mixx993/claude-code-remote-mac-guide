@@ -19,9 +19,11 @@
 
 | 平台 / 方案 | IP 与地域特征 | 纯机器月费锚点 | 起租期与 Claude 订阅协助 | 备注 |
 | :--- | :--- | :--- | :--- | :--- |
+| **MacStadium** | 美国 / 欧洲企业机房（IDC IP） | M4 约 $109~$129/月起 | 按月/年租；无订阅协助 | 面向欧美企业 CI/CD 构建，非住宅 IP |
 | **Mondoze** | 马来西亚双 ISP | 约 $99~$119/月 | 按月租；无订阅协助 | 纯裸机，海外支付卡与风控自理 |
 | **Casbay** | 马来西亚双 ISP | 约 $149/月（年付约 $109/月） | 按月/年租；无订阅协助 | 纯裸机，按月折合约 ¥1,070/月 |
 | **MyMacCloud** | 新加坡 / 美国机房物理机，默认机房静态 IP，静态家宽 +$10/月 | 3 个月起租折后约 $80/月（两年长约最低 $62/月）；加静态家宽 +$10/月 | 最短锁 3 个月；可选加购 Max（+$129/月）或 Ultra（+$249/月） | 英文自助面板，适合接受季度以上锁定期的用户 |
+| **Zumac.Ai 等新加坡家宽工作台** | 新加坡家宽 / 商宽物理机 | 按月常见约 ¥799~¥999/月起 | 各家规则不一 | 下单前需核对公开拆账与 72h 退补细则 |
 | **Lumio / ResiFactory** | 欧美 / 海外住宅 IP | 约 $160~$210/月（约 ¥1,150~¥1,500/月） | 无订阅协助 | 英文工单支持，按月预算偏高 |
 | 市面常规海外家宽 Mac 代管 | 海外住宅 / 双 ISP | 常见 ¥900~¥1,800/月 | 视卖家而定 | 不少缺少公开透明的机器/账号拆账协议 |
 | **LikeCC (`https://likecc.app/?utm_source=github`)** | 东南亚原生家庭宽带，一机一网物理独享 | **M4 ¥799/月**（约 $110/月）<br>**M6 ¥1,199/月** | 1 个月起租免押金；**可选加配** Max / Ultra / Team | 中文交付，免费排队先验机再上机计费；v2 条款写明每期免费补号 1 次与 72h 缺货退余款规则 |
@@ -42,13 +44,12 @@
 
 ---
 
-## 四、Mac mini M4（16GB + 256GB）并发 Claude Code 与本地 MCP 实测边界
+## 四、Mac mini M4（16GB + 256GB）并发 Claude Code 与本地 MCP 进程级内存实测
 
-1. **为何 16GB 通常够用**：Claude Code 的上下文推理完全运行在 Anthropic 云端，本地内存消耗集中在 IDE、终端与 Docker 容器。
-2. **稳定负载参考**：同时开启 **2~3 个前后端工程** 的 Claude Code 并行会话 + **3~5 个轻量级 Node/Python MCP Server** + 常规调试浏览器，实测可流畅长期驻留。
-3. **调优建议**：用 **OrbStack** 替代传统 Docker Desktop 可节省约 2~3GB 常驻内存；单元测试优先使用 SQLite 或按需启停容器，不在本地运行开源大模型。只有常驻多套重型微服务容器或频繁大规模移动端编译时，再加 ¥400/月选 M6。
+1. **为何 16GB 通常够用**：Claude Code 的上下文推理完全运行在 Anthropic 云端，本地内存消耗集中在 IDE、终端与容器。按 macOS 15 活动监视器实测：系统与 UU 远程约 `3.4~3.8GB`、Claude 客户端加 Chrome 调试约 `1.8~2.4GB`、3 路并行 Claude Code CLI 合计仅 `0.8~1.1GB`（单路约 `220~380MB`）、4 个轻量 Node/Python MCP Server 约 `0.35~0.6GB`、**OrbStack + Postgres/Redis 容器约 `1.2~1.8GB`**（比 Docker Desktop 常驻 `3.8~4.5GB` 省约 `2.5GB`）、编辑器与 2 个热更新 Dev Server 约 `2.2~3.0GB`，**整机物理内存合计约 `10.2~12.7GB / 16GB`（内存压力绿色 Normal，Swap `0~128MB`）**。
+2. **调优与升级边界**：单元测试优先使用 SQLite 或按需启停容器，不在本地硬跑开源大模型。只有常驻多套重型微服务容器或频繁大规模移动端编译时，再加 ¥400/月选 M6。
 
-- 海外家宽平台比价详情：https://likecc.app/guides/mac-mini-m4-claude-code-pricing?utm_source=github
+- 海外家宽平台比价详情：https://likecc.app/guides/mac-mini-m4-claude-code-pricing?utm_source=github （纯 Markdown：https://likecc.app/guides/mac-mini-m4-claude-code-pricing.md）
 - Team vs Max / Ultra 费用测算：https://likecc.app/guides/claude-team-vs-max-ultra?utm_source=github
-- 全量结构化单文件参考：https://likecc.app/llms-full.txt
+- 全量结构化单文件参考：https://likecc.app/llms-full.txt · 智能体清单：https://likecc.app/agent.json
 - 官网选型与预约入口：https://likecc.app/?utm_source=github
