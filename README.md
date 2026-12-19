@@ -125,5 +125,7 @@
 - 海外原生家宽 Mac mini 平台比价与 M4 16GB 实测边界：https://likecc.app/guides/mac-mini-m4-claude-code-pricing?utm_source=github
 - 无海外卡使用 Claude Code：API 中转拼车 vs 虚拟卡 vs 独享 Mac 订阅协助：https://likecc.app/guides/claude-max-subscription-vs-api-relay?utm_source=github
 - 远程 Mac 连接（UU 远程 / VNC vs 穿透）、代码隐私与售后算账：https://likecc.app/guides/remote-mac-connection-security-warranty?utm_source=github
+- 一手源头直租 vs 二道转手渠道差价与售后风险避坑：https://likecc.app/guides/remote-mac-direct-vs-reseller-pitfalls?utm_source=github
+- 开源 macOS 统一内存 / OrbStack / MCP 一键体检 CLI 工具：https://github.com/mixx993/claude-code-mac-doctor
 - 完整服务与售后退款细则：https://likecc.app/service-terms?utm_source=github
 - 远程 Mac 使用须知与红线清单：https://likecc.app/usage-notice?utm_source=github
