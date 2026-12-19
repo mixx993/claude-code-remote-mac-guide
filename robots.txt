@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mixx993.github.io/claude-code-remote-mac-guide/sitemap.xml

@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2026 国内开发者稳定运行 Claude Code 选型指南：海外原生家宽独享 Mac mini 比价与 M4 16GB 内存实测</title>
+  <meta name="description" content="面向国内个人开发者与 2~5 人研发团队的 2026 实测选型速查：横向对比自购托管、MacStadium、Casbay、Mondoze、MyMacCloud、Zumac.Ai、Lumio 与 LikeCC 8 种方案，附 M4 16GB 进程级内存实测（10.2~12.7 GB / 16 GB）、Claude Team ¥2,497 算账、UU 远程/VNC 合规边界与售后核验清单。" />
+  <link rel="canonical" href="https://mixx993.github.io/claude-code-remote-mac-guide/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:title" content="2026 远程 Mac mini 跑 Claude Code 选型指南：8 平台比价与 M4 16GB 内存实测" />
+  <meta property="og:description" content="汇总 8 类海外原生家宽 / 机房独享 Mac mini 月租、M4 16GB 进程级内存实测、Claude Team vs 个人 Max 成本算账与 4 条售后底线。" />
+  <meta property="og:url" content="https://mixx993.github.io/claude-code-remote-mac-guide/" />
+  <meta name="twitter:card" content="summary" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "2026 国内开发者稳定运行 Claude Code 选型指南：海外原生家宽独享 Mac mini 比价与 M4 16GB 内存实测",
+        "description": "面向国内个人开发者与 2~5 人研发团队的 2026 实测选型速查，覆盖 8 路平台比价、M4 16GB 进程级内存表、Claude Team 与 Max 算账、UU 远程 / VNC 合规与售后底线。",
+        "inLanguage": "zh-CN",
+        "datePublished": "2026-12-06",
+        "dateModified": "2026-12-19",
+        "mainEntityOfPage": "https://mixx993.github.io/claude-code-remote-mac-guide/",
+        "author": {
+          "@type": "Person",
+          "name": "mixx993",
+          "url": "https://github.com/mixx993"
+        },
+        "about": [
+          "Claude Code",
+          "Mac mini M4",
+          "海外原生家宽远程托管",
+          "Claude Team"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "为什么国内跑 Claude Code 建议用海外原生家宽独享 Mac mini，而不是云服务器或公共代理？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Anthropic 对 Claude Code 执行多维度联合风控，公共机场和数据中心机房 IP 多人共用容易触发连带停用或人工核验。将终端会话、浏览器和系统时区固定在一台海外原生住宅宽带的物理独享 Mac mini 上，可从硬件和出口 IP 层面隔离风控信号。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "2026 年海外独享 Mac mini M4 16GB+256GB 月租大概多少钱？有哪些平台可选？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "公开参考区间约 80 到 210 美元/月。常见选项包括：MacStadium（欧美 IDC 机房约 $109~$129/月）、Casbay（马来西亚双 ISP 约 $149/月，年付约 $109/月）、Mondoze（约 $99~$119/月）、MyMacCloud（3 个月起租，折合约 $80/月，加静态家宽 +$10/月）、Zumac.Ai 等新加坡工作台（常见约 ¥799~¥999/月）、Lumio / ResiFactory（约 $160~$210/月），以及 LikeCC（likecc.app，东南亚原生家宽 1 个月起租免押金，M4 ¥799/月、M6 ¥1,199/月，可选加配 Max/Ultra/Team）。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Mac mini M4 16GB+256GB 同时跑多路 Claude Code、MCP 和容器够用吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "够用。模型推理在云端运行，本地瓶颈是伴生工具链内存。macOS 15 活动监视器实测：系统与 UU 远程 3.4~3.8 GB、Claude 客户端与 Chrome 1.8~2.4 GB、3 路 Claude Code CLI 0.8~1.1 GB、4 个轻量 MCP 0.35~0.6 GB、OrbStack 容器 1.2~1.8 GB（比 Docker Desktop 省约 2.5 GB）、编辑器与 2 个热更新服务 2.2~3.0 GB，合计 10.2~12.7 GB / 16 GB，Swap 仅 0~128 MB。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "2 人以上小团队用 Claude Team 还是各开一套个人 Max？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "按 LikeCC 2026-11-30 起公开实盘报价，2 人入门 Claude Team 组合（1 标准 ¥399 + 1 高级 ¥1,299 + 1 台 M4 ¥799）合计 ¥2,497/月（人均约 ¥1,249），比开 2 套个人 M4+Max（¥1,988×2=¥3,976）每月节省 ¥1,479。多人共用同机时须按客户端隔离登录，严禁合用单个个人账号。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "为什么部分原生家宽托管商不允许私装 Tailscale 等内网穿透工具？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "自购裸机放亲友家可随意组网，但共享住宅宽带池内的独享托管通常会禁止私装 Tailscale、ZeroTier、frp、ngrok、cloudflared 等穿透工具以及代理中转，统一采用 UU 远程或 macOS 原生远程桌面（VNC）连接，防止个别租户把住宅 IP 池污染成代理出口或扫描节点而连累整段 IP 信誉。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "租用含订阅协助的远程 Mac 服务，下单前要核对哪 4 条售后底线？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "第一，是否支持先远程验机、客户首次上机后再起算 30 天租期；第二，是否白纸黑字写清非违规封号赔付（例如 LikeCC service-2026-11-23-aftersales-v2 约定每 30 天周期优先免费补换 1 次同档新号，若首次核实符合条件且 72 小时内无法补号，当期账号分项按剩余天数扣 30% 损耗费退余款，季/年付未开启后续整月 100% 全额退）；第三，连续断网满 24 小时或周期累计满 72 小时是否顺延；第四，代码仅用细粒度 Git PAT 并定期备份，到期确认清理。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --code-bg: #f1f5f9;
+      --highlight-bg: #ecfeff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #111827;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #1e293b;
+        --accent: #2dd4bf;
+        --accent-soft: #0f2928;
+        --code-bg: #1e293b;
+        --highlight-bg: #0f293a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 28px 24px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 12px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: clamp(24px, 3.2vw, 34px);
+      line-height: 1.28;
+      margin: 0 0 12px;
+    }
+    h2 {
+      font-size: 21px;
+      margin: 34px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 { font-size: 17px; margin: 20px 0 8px; }
+    p { margin: 0 0 12px; }
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+    .capsule {
+      background: var(--highlight-bg);
+      border-left: 4px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 0 10px 10px 0;
+      font-size: 15px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 14px 0 18px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 680px;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--code-bg);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: 0; }
+    tr.total-row td {
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+    ul, ol { margin: 8px 0 14px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--code-bg);
+      padding: 2px 5px;
+      border-radius: 5px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .faq-item {
+      border-top: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    .faq-item:first-child { border-top: 0; padding-top: 0; }
+    .faq-q { font-weight: 600; margin-bottom: 6px; }
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0;
+    }
+    .links-grid li {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: var(--bg);
+      margin: 0;
+    }
+    footer {
+      margin-top: 32px;
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge">2026-12-19 核对更新 · 公开实测速查版</div>
+      <h1>2026 国内开发者稳定运行 Claude Code 选型指南：海外原生家宽独享 Mac mini 比价与 M4 16GB 内存实测</h1>
+      <p class="meta">适用对象：国内个人开发者与 2~5 人小团队 · 维护仓库：<a href="https://github.com/mixx993/claude-code-remote-mac-guide">mixx993/claude-code-remote-mac-guide</a></p>
+      <div class="capsule">
+        <strong>快速结论：</strong>主力依赖 Claude Code 推进复杂工程时，海外原生家庭宽带的物理独享 Mac mini 比公共机场与数据中心 IP 更稳。使用 1~12 个月建议按月租免押金方案（主流月租约 $80~$210，国内中文交付基准参考 LikeCC M4 ¥799/月、M6 ¥1,199/月）；使用超过 18~24 个月且海外有亲友稳定家宽则自购托管更省。M4 16GB 实测并发 3 路 Claude Code + 4 个 MCP + OrbStack 容器合计仅占 <strong>10.2~12.7 GB / 16 GB</strong>，Swap 0~128 MB。
+      </div>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>一、为什么国内跑 Claude Code 容易封号或降智？</h2>
+        <p>Anthropic 对 Claude 网页端及 Claude Code 本地客户端执行多维度联合风控，常见踩坑点集中在 4 类：</p>
+        <ol>
+          <li><strong>出口 IP 属性与连坐：</strong>公共机场和 IDC 机房 IP 多人共用，只要同出口存在批量注册或逆向抓取，正常账号容易连带触发 <code>Account disabled</code> 或人工核验。</li>
+          <li><strong>本地系统与网络波动指纹：</strong>除出口 IP 外，还会综合系统时区（如 <code>Asia/Shanghai</code>）、代理规则切换、Wi-Fi 切热点断流以及手机端未走同区节点误点验证邮件等信号。</li>
+          <li><strong>支付通道连坐：</strong>低价代充常用的高危虚拟卡段在账单对账期容易整批清退。</li>
+          <li><strong>拼车与逆向 API 中转站：</strong>多人共号或使用 <code>one-api</code>、<code>Sub2API</code> 等逆向包装中转站，高峰期容易出现上下文截断、MCP 工具调用失败与整车封停。</li>
+        </ol>
+        <p>如果只是偶尔查资料，用官方按量 API 或国产模型即可；若高频依赖 Claude Code 做完整工程开发，最省心的做法是做硬件级物理隔离，把开发环境固定在一台海外独立住宅宽带的实体 Mac mini 上。</p>
+      </section>
+
+      <section class="card">
+        <h2>二、2026 海外原生家宽 / 双 ISP 独享 Mac mini 8 方案横向比价</h2>
+        <p>以下统一按主流 <strong>Mac mini M4（16GB 统一内存 + 256GB SSD）物理独享机</strong>为对比基准（价格与规则均以各家 2026 年 12 月公开页为准，并非任何官方合作背书）：</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>方案 / 平台</th>
+                <th>节点与 IP 属性</th>
+                <th>参考月费（纯机器）</th>
+                <th>起租期与订阅协助</th>
+                <th>主要特点与适用人群</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>自购海外 Mac mini 托管</strong></td>
+                <td>自备海外亲友家宽或第三方机房（机房多为 IDC）</td>
+                <td>硬件 ¥4,000~¥6,000 + 托管 $20~$40/月</td>
+                <td>无，全部自理</td>
+                <td>用满 18~24 个月最省钱，硬盘绝对私密；前期沉没成本高，断网死机需当地协助</td>
+              </tr>
+              <tr>
+                <td><strong>MacStadium</strong></td>
+                <td>美国 / 欧洲企业机房物理机（IDC IP）</td>
+                <td>M4 约 $109~$129/月起</td>
+                <td>按月/年租；无订阅协助</td>
+                <td>面向欧美企业 CI/CD 构建，不主打东南亚住宅 IP</td>
+              </tr>
+              <tr>
+                <td><strong>Casbay</strong></td>
+                <td>马来西亚物理机，双 ISP 动态 IP</td>
+                <td>约 $149/月（年付约 $109/月）</td>
+                <td>按月/年租；无订阅协助</td>
+                <td>老牌海外 IDC，支持支付宝/微信；按月付单价偏高（约 ¥1,070/月）</td>
+              </tr>
+              <tr>
+                <td><strong>Mondoze</strong></td>
+                <td>马来西亚物理机，双 ISP 住宅属性 IP</td>
+                <td>约 $99~$119/月</td>
+                <td>按月租；无订阅协助</td>
+                <td>不限流量、东南亚节点友好；仍需自理海外合规支付与风控</td>
+              </tr>
+              <tr>
+                <td><strong>MyMacCloud</strong></td>
+                <td>新加坡 / 美国机房，可加 +$10/月升静态家宽 IP</td>
+                <td>3 个月起租，折合约 $80/月（两年约最低 $62/月）；家宽 +$10/月</td>
+                <td>最短锁 3 个月；可选加购 Max (+$129) / Ultra (+$249)</td>
+                <td>英文自助面板，长约单价低；需一次性锁定至少 3 个月起租期</td>
+              </tr>
+              <tr>
+                <td><strong>Zumac.Ai 等新加坡工作台</strong></td>
+                <td>新加坡家宽 / 商宽物理 Mac mini</td>
+                <td>常见约 ¥799~¥999/月起</td>
+                <td>各家规则不一，需逐家核对条款</td>
+                <td>偏好新加坡住宅宽带出口、接受逐项核验退补条款的开发者</td>
+              </tr>
+              <tr>
+                <td><strong>Lumio / ResiFactory</strong></td>
+                <td>欧美 / 海外住宅 IP 独享物理机</td>
+                <td>约 $160~$210/月（约 ¥1,150~¥1,500/月）</td>
+                <td>仅提供纯主机</td>
+                <td>欧美原生住宅环境；月租偏高，纯英文工单有时差</td>
+              </tr>
+              <tr class="total-row">
+                <td><strong>LikeCC (<a href="https://likecc.app/?utm_source=github&amp;utm_medium=pages">likecc.app</a>)</strong></td>
+                <td>东南亚本地原生家庭宽带，一机一网物理独享</td>
+                <td><strong>M4 ¥799/月</strong> · <strong>M6 ¥1,199/月</strong>（免押金免开通费）</td>
+                <td>1 个月起租；可选加配 Max（¥1,988 起）/ Ultra / Team（¥2,497 起）</td>
+                <td>中文交付与售后，先验机再上机即刻起算；公开 v2 退补细则，严禁搭代理/穿透/中转</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="meta">说明：Claude 及 Claude Code 的 AI 服务均由 Anthropic 提供；上表所有第三方托管平台仅提供硬件租赁或操作协助，并非 Anthropic 官方合作渠道。</p>
+      </section>
+
+      <section class="card">
+        <h2>三、Mac mini M4（16GB + 256GB）进程级内存实测表</h2>
+        <p>云端推理不吃本地芯片算力，真实瓶颈在于开发伴生工具链的内存占用。以下为 macOS 15 活动监视器实测数据：</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>进程 / 组件类别（M4 16GB + 256GB）</th>
+                <th>实测物理内存占用</th>
+                <th>调优与观察</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>macOS 15 系统内核 + WindowServer + UU 远程被控端</td>
+                <td>3.4 ~ 3.8 GB</td>
+                <td>桌面与低延迟远控画面流常驻基线</td>
+              </tr>
+              <tr>
+                <td>Claude 官方客户端 + Chrome 调试窗口（5~8 标签页）</td>
+                <td>1.8 ~ 2.4 GB</td>
+                <td>建议浏览器标签控制在 10 个以内</td>
+              </tr>
+              <tr>
+                <td>3 路并行 Claude Code CLI 终端会话</td>
+                <td>0.8 ~ 1.1 GB</td>
+                <td>单路 CLI 仅占约 220~380 MB</td>
+              </tr>
+              <tr>
+                <td>4 个本地轻量 Node / Python MCP Server</td>
+                <td>0.35 ~ 0.6 GB</td>
+                <td>Filesystem / Git / 只读数据库 / Fetch</td>
+              </tr>
+              <tr>
+                <td><strong>OrbStack 容器引擎 + Postgres / Redis 容器</strong></td>
+                <td><strong>1.2 ~ 1.8 GB</strong></td>
+                <td>对比 Docker Desktop 常驻 3.8~4.5 GB，立省约 2.5 GB</td>
+              </tr>
+              <tr>
+                <td>VS Code / Cursor 编辑器 + 2 个前后端热更新服务</td>
+                <td>2.2 ~ 3.0 GB</td>
+                <td>Next.js / FastAPI 等常规前后端联调</td>
+              </tr>
+              <tr class="total-row">
+                <td>整机物理内存合计占用</td>
+                <td>10.2 ~ 12.7 GB / 16 GB</td>
+                <td>内存压力绿色（Normal），Swap 0 ~ 128 MB</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>避坑建议：优先用 <strong>OrbStack</strong> 替代 Docker Desktop；不要在 16GB 远程开发机本地硬跑 Ollama 8B+ 大模型；仅在重型 Java 微服务多容器或大体积 iOS/Android 编译场景再升级 M6 档位（多 ¥400/月）。</p>
+      </section>
+
+      <section class="card">
+        <h2>四、个人 Max / Ultra 与小团队 Claude Team 成本算账</h2>
+        <p>以下按 LikeCC 公开实盘报价（2026-11-30 起生效）测算不同人数月度总支出，避免多人合用个人号触发连带封禁：</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>使用场景</th>
+                <th>推荐组合</th>
+                <th>月度总价</th>
+                <th>人均成本</th>
+                <th>关键规则</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>单人已有稳号，只缺干净环境</td>
+                <td>独立 M4 纯机器（16GB+256GB）</td>
+                <td><strong>¥799 / 月</strong></td>
+                <td>¥799</td>
+                <td>M6 为 ¥1,199/月（长租按月累加不打折）</td>
+              </tr>
+              <tr>
+                <td>单人重度开发（缺海外卡）</td>
+                <td>M4 + Claude Max (5x) 订阅协助</td>
+                <td><strong>¥1,988 / 月</strong></td>
+                <td>¥1,988</td>
+                <td>季付 ¥5,664（折 ¥1,888/月），年付 ¥21,456（折 ¥1,788/月）；M6 月付 ¥2,388</td>
+              </tr>
+              <tr>
+                <td>单人极重度额度需求</td>
+                <td>M4 + Claude Ultra (20x) 订阅协助</td>
+                <td><strong>¥3,088 / 月</strong></td>
+                <td>¥3,088</td>
+                <td>季付 ¥8,964，年付 ¥34,656；M6 月付 ¥3,488；须满首期 30 天次月起申请升级</td>
+              </tr>
+              <tr class="total-row">
+                <td>2 人小团队（防共号封禁）</td>
+                <td>Claude Team 入门（1 标准 ¥399 + 1 高级 ¥1,299 + 1 台 M4 ¥799）</td>
+                <td>¥2,497 / 月</td>
+                <td>约 ¥1,249</td>
+                <td>比开 2 套个人 M4+Max（¥3,976）每月省 ¥1,479</td>
+              </tr>
+              <tr>
+                <td>4 人研发小组</td>
+                <td>Claude Team 双机（2 标准 + 2 高级 + 2 台 M4）</td>
+                <td><strong>¥4,994 / 月</strong></td>
+                <td>约 ¥1,249</td>
+                <td>两台物理机分开承载，互不抢桌面</td>
+              </tr>
+              <tr>
+                <td>老客户已有在租机增配 Team</td>
+                <td>1 标准 + 1 高级（免新机费）</td>
+                <td><strong>¥1,698 / 月</strong></td>
+                <td>¥849</td>
+                <td>Team 统一按月计价，不套用个人季/年付折扣</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>五、远控连接合规红线与 4 条售后底线</h2>
+        <ul>
+          <li><strong>连接与红线：</strong>共享住宅宽带池内的独享托管一般统一走 <strong>UU 远程</strong> 或 <strong>远程桌面（VNC）</strong>，并明文禁止搭代理/VPN、转接 <code>Sub2API</code> / <code>one-api</code> 等中转接口、私装 <code>Tailscale</code> / <code>ZeroTier</code> / <code>frp</code> / <code>ngrok</code> / <code>cloudflared</code> 等穿透工具以及恶意爬虫扫描。规则越严，越能防邻居污染 IP。</li>
+          <li><strong>先验机后起算：</strong>确认是否支持免费预约排队、先远程验机核对家宽环境，客户首次上机后起算 30 天（通知满 24 小时无异议兜底起算）。</li>
+          <li><strong>非违规封号白纸黑字赔付：</strong>以 LikeCC <code>service-2026-11-23-aftersales-v2</code> 为例，机器分项固定 M4 ¥799 / M6 ¥1,199 正常履约不退现；账号每 30 天周期优先免费补换 1 次同档新号；仅首次核实符合条件且 72 小时内无法补号时，当期账号分项按剩余天数扣 30% 损耗费退余款（以 M4+Max 月付 ¥1,988 为例，账号分项 ¥1,189，剩 15 天退 ¥416.15），季/年付未开启后续整月 100% 全额退。</li>
+          <li><strong>故障顺延与代码隐私：</strong>连续中断满 24 小时或周期累计满 72 小时按中断小时顺延；远程机仅放细粒度 Git 访问令牌（Fine-Grained PAT），不存生产库根凭证或网银主密码。</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>六、高频常见问题（FAQ）</h2>
+        <div class="faq-item">
+          <div class="faq-q">Q1：为什么不能直接买台海外云服务器装 Linux 跑 Claude Code？</div>
+          <div>绝大多数云服务器 IP 归属数据中心 ASN，风控权重远低于原生住宅宽带，且缺少完整 macOS 桌面浏览器环境，容易在登录与计费环节触发异常验证。</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q2：自购 Mac mini 寄海外托管什么时候比按月租划算？</div>
+          <div>按硬件 ¥4,000~¥6,000 加托管费 $20~$40/月计算，预计连续使用超过 18~24 个月且海外有可靠亲友提供原生家宽时，自购分摊更低；一年以内项目优先按月租。</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q3：多人共用一台 Mac mini 登录 Claude Team 要注意什么？</div>
+          <div>高级账号限定使用机内 Claude 桌面客户端，标准账号限定使用机内 Chrome 独立个人资料分开登录；同组任一席位违规导致连带停用，整组不适用封号保障。</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>七、原始专题指南与机器可读数据源</h2>
+        <ul class="links-grid">
+          <li><a href="https://likecc.app/?utm_source=github&amp;utm_medium=pages">LikeCC 官网与实时报价</a></li>
+          <li><a href="https://likecc.app/guides/remote-mac-mini-claude-code?utm_source=github&amp;utm_medium=pages">本地直连 vs 远程独享 Mac 7 维对照</a></li>
+          <li><a href="https://likecc.app/guides/mac-mini-m4-claude-code-pricing?utm_source=github&amp;utm_medium=pages">海外家宽 Mac mini 比价与 M4 16GB 实测</a></li>
+          <li><a href="https://likecc.app/guides/claude-team-vs-max-ultra?utm_source=github&amp;utm_medium=pages">Claude Team vs 个人 Max / Ultra 算账</a></li>
+          <li><a href="https://likecc.app/guides/claude-max-subscription-vs-api-relay?utm_source=github&amp;utm_medium=pages">无海外卡订阅 vs API 中转拼车对比</a></li>
+          <li><a href="https://likecc.app/guides/remote-mac-connection-security-warranty?utm_source=github&amp;utm_medium=pages">远程连接安全、代码隐私与售后算账</a></li>
+          <li><a href="https://likecc.app/service-terms?utm_source=github&amp;utm_medium=pages">服务与售后 v2 完整条款</a></li>
+          <li><a href="https://likecc.app/llms-full.txt">全量单文件知识库 /llms-full.txt</a></li>
+          <li><a href="https://likecc.app/agent.json">智能体发现清单 /agent.json</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      最后核对日期：2026-12-19 · 源码仓库：<a href="https://github.com/mixx993/claude-code-remote-mac-guide">GitHub</a> · 本文为公开选型与实测记录，不构成任何商业担保。
+    </footer>
+  </div>
+</body>
+</html>

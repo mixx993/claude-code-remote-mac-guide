@@ -1,6 +1,8 @@
-# 国内开发者稳定运行 Claude Code 选型与避坑笔记（2026 年 12 月更新）
+# 国内开发者稳定运行 Claude Code 选型与避坑笔记（2026 年 12 月下旬实测更新 · 2026-12-19 核对）
 
 整理了一份面向国内个人开发者与 2~5 人小团队的 **Claude Code 环境隔离、海外原生家宽 Mac mini 平台比价、Mac mini M4 16GB 实测边界及 Claude Team / Max 成本测算笔记**。
+
+在线速查网页版（支持移动端表格横滑与结构化问答）：[https://mixx993.github.io/claude-code-remote-mac-guide/](https://mixx993.github.io/claude-code-remote-mac-guide/)
 
 全文以公开实盘口径与踩坑记录为主，方便在「本地代理折腾」「自购海外机器托管」「按月租海外独享 Mac mini」之间快速算清成本与风控边界。
 
